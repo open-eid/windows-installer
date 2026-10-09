@@ -64,7 +64,7 @@ jobs:
       run: |
         mv arm64\src\app\RelWithDebInfo\*.arm64.msi .
         mv x64\src\app\RelWithDebInfo\*.x64.msi .
-        unzip --% Open-EID.zip -x 'Digidoc*' 'web-eid*'
+        tar -xf Open-EID.zip --exclude 'Digidoc*' --exclude 'web-eid*'
         pwsh build.ps1
     - name: Archive artifacts
       uses: actions/upload-artifact@v7
