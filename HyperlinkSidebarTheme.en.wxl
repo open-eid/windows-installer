@@ -1,5 +1,6 @@
-﻿<!-- SPDX-FileCopyrightText: Estonian Information System Authority -->
-<!-- SPDX-License-Identifier: LGPL-2.1-or-later -->
+﻿<!-- Copyright (c) .NET Foundation and contributors. All rights reserved. Licensed under the Microsoft Reciprocal License. See LICENSE.MS-RL file for full license information. -->
+<!-- SPDX-FileCopyrightText: Estonian Information System Authority -->
+<!-- SPDX-License-Identifier: MS-RL -->
 <WixLocalization Culture="en-us" Language="1033" xmlns="http://wixtoolset.org/schemas/v4/wxl">
   <String Id="Caption" Value="[WixBundleName] setup [WixBundleVersion]" />
   <String Id="Title" Value="[WixBundleName]" />
@@ -35,7 +36,7 @@
   <String Id="SuccessHeader" Value="Setup successful" />
   <String Id="SuccessCacheHeader" Value="Cache successfully completed" />
   <String Id="SuccessInstallHeader" Value="Installation completed successfully" />
-  <String Id="SuccessInstallMessage" Value="Restart the web browser and make sure that the extension named Web eID is activated in the web browser.&#xA;The guide can be found &lt;a href=&quot;https://www.id.ee/en/article/configuring-browsers-for-using-id-card/&quot;&gt;here&lt;/a&gt;." />
+  <String Id="SuccessInstallMessage" Value="Restart the web browser and make sure that the extension named Web eID is activated in the web browser.&#xA;The guide can be found &lt;a href=&quot;https://id.ee/en/id-software/id-software-computers/configuring-web-browsers&quot;&gt;here&lt;/a&gt;." />
   <String Id="SuccessLayoutHeader" Value="Layout successfully completed" />
   <String Id="SuccessModifyHeader" Value="Modify successfully completed" />
   <String Id="SuccessRepairHeader" Value="Repair completed successfully" />
@@ -67,7 +68,7 @@
   <String Id="FilesInUseRetryButton" Value="&amp;Retry" />
   <String Id="FilesInUseIgnoreButton" Value="&amp;Ignore" />
   <String Id="FilesInUseExitButton" Value="E&amp;xit" />
-  <String Id="ChangeLogLink" Value="&lt;a href=&quot;https://www.id.ee/en/article/id-software-versions-info-release-notes/&quot;&gt;Changelog&lt;/a&gt;" />
+  <String Id="ChangeLogLink" Value="&lt;a href=&quot;https://www.id.ee/en/id-software/general-information/id-software-versions-info&quot;&gt;Changelog&lt;/a&gt;" />
   <String Id="OptionsDesktop" Value="Create ID-software icons on my desktop" />
   <String Id="qdigidoc4" Value="DigiDoc4 Client" />
   <String Id="chromeplugin" Value="Chrome authentication and signing support" />
