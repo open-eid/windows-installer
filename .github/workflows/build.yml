@@ -11,52 +11,70 @@ jobs:
     runs-on: windows-latest
     steps:
     - name: Checkout
-      uses: actions/checkout@v6
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
     - name: Download Updater package
-      uses: dawidd6/action-download-artifact@v28
+      uses: dawidd6/action-download-artifact@a92c7ae74cf1df8810783758581e485ac3aaa309 # v28
       with:
         workflow: build.yml
         branch: master
         name_is_regexp: true
-        name: msi_143_[x64|arm64]
+        name: ^msi_143_(x64|arm64)$
         merge_multiple: true
         repo: open-eid/updater
     - name: Download DigiDoc4 package
-      uses: dawidd6/action-download-artifact@v28
+      uses: dawidd6/action-download-artifact@a92c7ae74cf1df8810783758581e485ac3aaa309 # v28
       with:
         workflow: build.yml
         branch: master
         name_is_regexp: true
-        name: msi_143_[x64|arm64]
+        name: ^msi_143_(x64|arm64)$
         merge_multiple: true
         repo: open-eid/DigiDoc4-Client
     - name: Download Web-eID packages
-      uses: dawidd6/action-download-artifact@v28
+      uses: dawidd6/action-download-artifact@a92c7ae74cf1df8810783758581e485ac3aaa309 # v28
       with:
         workflow: cmake-windows.yml
         branch: main
         name_is_regexp: true
-        name: web-eid-app-windows-[0-9]*
+        name: ^web-eid-app-windows-[0-9]+$
         merge_multiple: true
         repo: web-eid/web-eid-app
-    - name: Cache Open-EID and WIX
-      id: cache-open-eid
-      uses: actions/cache@v5
+    - name: Cache WIX
+      id: cache-wix
+      uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
       with:
         path: |
-          Open-EID.zip
           ~/.dotnet/tools
           ~/.wix
-        key: ${{ runner.os }}-open-eid-wix-7.0.1
-    - name: Install dependencies
-      if: steps.cache-open-eid.outputs.cache-hit != 'true'
+        key: ${{ runner.os }}-wix-7.0.1
+    - name: Install WIX
+      if: steps.cache-wix.outputs.cache-hit != 'true'
       run: |
         dotnet tool install --global wix --version 7.0.1
         wix eula accept wix7
         wix extension -g add WixToolset.UI.wixext/7.0.1
         wix extension -g add WixToolset.Util.wixext/7.0.1
         wix extension -g add WixToolset.BootstrapperApplications.wixext/7.0.1
-        curl -O -L https://installer.id.ee/media/win/Open-EID.zip
+    - name: Check Open-EID payloads version
+      id: open-eid
+      shell: bash
+      run: |
+        etag=$(curl --fail -sSIL https://installer.id.ee/media/win/Open-EID.zip |
+          tr -d '\r' | sed -n 's/^[Ee][Tt][Aa][Gg]: *//p' | tail -n 1 | tr -cd 'A-Za-z0-9._-')
+        if [ -z "$etag" ]; then
+          echo "::error::installer.id.ee sent no ETag for Open-EID.zip"
+          exit 1
+        fi
+        echo "etag=$etag" >> "$GITHUB_OUTPUT"
+    - name: Cache Open-EID payloads
+      id: cache-open-eid
+      uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+      with:
+        path: Open-EID.zip
+        key: open-eid-${{ steps.open-eid.outputs.etag }}
+    - name: Download Open-EID payloads
+      if: steps.cache-open-eid.outputs.cache-hit != 'true'
+      run: curl --fail -O -L https://installer.id.ee/media/win/Open-EID.zip
     - name: Build
       env:
         BUILD_NUMBER: ${{ github.run_number }}
@@ -67,7 +85,7 @@ jobs:
         tar -xf Open-EID.zip --exclude 'Digidoc*' --exclude 'web-eid*'
         pwsh build.ps1
     - name: Archive artifacts
-      uses: actions/upload-artifact@v7
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: windows
         path: Open-EID-*.exe
